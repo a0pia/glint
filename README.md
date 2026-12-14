@@ -1,86 +1,185 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="128" alt="Glint icon">
+
 # Glint
 
-**Select text, tap ⌘, understand.** Glint is a tiny macOS menu bar translator: select text in any app, tap ⌘, and the translation glints right below your selection. Built for reading foreign text and for language learners who want every word's meaning, not just the sentence.
+### Select. Tap ⌘. Understand.
 
-![Glint](docs/images/1-hero.png)
+A tiny translator that lives in your Mac's menu bar.<br>
+Read anything in any language, and learn it word by word while you do.
+
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111?logo=apple&logoColor=white)](#installation)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-native-111)](#installation)
+[![133 languages](https://img.shields.io/badge/languages-133-CCFF00?labelColor=111)](#features)
+[![Swift](https://img.shields.io/badge/Swift-AppKit-F05138?logo=swift&logoColor=white)](Sources)
+
+**[Download](https://github.com/a0pia/glint/releases/latest)** · [Features](#features) · [Installation](#installation) · [How it works](#how-it-works)
+
+<br>
+
+<img src="docs/images/demo.gif" width="860" alt="Selecting a French sentence in a browser, tapping ⌘ and the translation appearing right below it">
+
+</div>
+
+<br>
+
+## Reading in another language shouldn't feel like work
+
+You find an article in French, a paper in German, a thread in Japanese. Normally that means copying, switching apps, pasting, and losing your place.
+
+**With Glint you never leave the page.** Select the text, tap ⌘, and the translation glints right below your selection, exactly where your eyes already are. Tap Esc and it's gone.
+
+<br>
 
 ## Features
 
-- **Instant triggers:** select + ⌘, ⌘ + drag, or a custom shortcut (default ⌃⌥T). All can work together.
-- **Word by word:** a collapsible list with every word's part of speech and meanings, made for language learners.
-- **Dictionary:** select a single word to see its noun / verb / adjective meanings.
-- **Pin the panel:** pin it to a corner of the screen and every translation opens there.
-- **12 themes:** 7 dark, 5 light, applied instantly.
-- **133 languages:** automatic detection and auto-reverse (TR ↔ EN when the text is already in your target language).
-- **English or Turkish interface:** English by default, switchable in Settings → Language.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-![Word by word](docs/images/2-word-by-word.png)
-![Themes](docs/images/3-themes.png)
-![Settings](docs/images/4-settings.png)
+### ⚡️ One tap, no copy-paste
+Select text in Safari, Chrome, Notes, PDFs, almost anywhere, then tap **⌘**. Prefer something else? Use **⌘ + drag** or your own shortcut (default **⌃⌥T**). All three can work together.
+
+</td>
+<td width="50%" valign="top">
+
+### 📖 Learn word by word
+One click on **WORD BY WORD** opens every word with its part of speech and meanings. Glint translates the sentence and also shows you how it is built.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📍 Pin it anywhere
+Pin the panel to a corner of your screen and every translation lands there. Good for reading long documents side by side.
+
+</td>
+<td valign="top">
+
+### 🎨 12 themes
+Seven dark and five light themes, from neon **Acid** to soft **Sakura**. Changes apply to the open panel instantly.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🌍 133 languages
+Automatic language detection, a searchable list of every language, and **auto-reverse**: text that is already in your language is translated the other way.
+
+</td>
+<td valign="top">
+
+### 🪶 Light and quiet
+A native Swift and AppKit app with no Dock icon and no account. It stays in the menu bar until you need it.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/2-word-by-word.png" width="49%" alt="Word by word meanings">
+  <img src="docs/images/3-themes.png" width="49%" alt="12 themes">
+</p>
+<p align="center">
+  <img src="docs/images/4-settings.png" width="70%" alt="Settings window">
+</p>
+
+<br>
+
+## How it works
+
+| | |
+|:-:|---|
+| **1** | **Select** any text you don't understand |
+| **2** | **Tap ⌘** (or ⌘ + drag, or ⌃⌥T) |
+| **3** | **Read** the translation right below your selection. Open *Word by word* to learn every word |
+
+**In the panel:** `[ COPY ]` or **⌘E** copies · 📌 pins · **Esc** or a click outside closes it.
+
+<br>
 
 ## Installation
 
-### Option 1: Download
+### Download (recommended)
 
-1. Download `Glint.zip` from the [latest release](https://github.com/a0pia/glint/releases/latest) and unzip it.
-2. Move **Glint.app** to your **Applications** folder.
-3. Glint is not notarized, so macOS blocks the first launch. Right-click Glint.app, choose **Open**, then **Open** again. Or run:
+1. Download **`Glint.zip`** from the [latest release](https://github.com/a0pia/glint/releases/latest) and unzip it.
+2. Drag **Glint.app** into your **Applications** folder.
+3. Glint isn't notarized yet, so on first launch **right-click Glint.app → Open → Open**. Or run:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Glint.app
    ```
-4. Grant **Accessibility** permission when asked (see [Permissions](#permissions)).
+4. When asked, allow **Accessibility** access (see below), then quit and reopen Glint.
 
-### Option 2: Build from source
+### Build from source
 
-Requirements: macOS 13+, Apple Silicon, Xcode Command Line Tools (`xcode-select --install`).
+Requires macOS 13+, Apple Silicon and the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/a0pia/glint.git
 cd glint
-./build.sh             # builds, generates the icon, signs ad-hoc and opens build/Glint.app
-./build.sh --no-open   # build only
+./build.sh            # builds, signs ad-hoc and opens build/Glint.app
 ```
 
-Then move `build/Glint.app` to `/Applications` and grant Accessibility permission.
+Move `build/Glint.app` to `/Applications` and allow Accessibility access.
 
-## Usage
+### Accessibility permission
 
-| Trigger | How |
+Glint needs this one permission to read the text you select:
+**System Settings → Privacy & Security → Accessibility → Glint ✓**
+
+> **Tip:** if translations stop appearing after a rebuild, remove Glint from that list, add it again, and restart the app. Ad-hoc signed builds can lose the permission when the binary changes.
+
+<br>
+
+## Settings
+
+Open **Settings…** from the menu bar icon or press **⌘,**.
+
+| Tab | What you can change |
 |---|---|
-| Select + ⌘ | Select text, then tap ⌘ on its own (can be switched to double ⌘) |
-| ⌘ + drag | Hold ⌘ while selecting text with the mouse |
-| Shortcut | Select text, press the shortcut (default ⌃⌥T, change it in Settings) |
+| **Language** | Interface language (English / Türkçe), target and source language, search all 133 languages, auto-reverse |
+| **Appearance** | 12 themes, panel width, font size, which parts of the panel are shown |
+| **Behavior** | Triggers, word by word, copy to clipboard, close with Esc, launch at login |
+| **About** | Version, permission status, and a live selection test |
 
-In the panel: `[ COPY ]` or ⌘E copies, 📌 pins the panel, Esc or clicking outside closes it.
-
-**Settings** (menu bar icon → Settings…, or ⌘,):
-- **Language:** interface language, target and source language, 133 languages with search, auto-reverse
-- **Appearance:** 12 themes, panel width, font size, visible elements
-- **Behavior:** triggers, word by word, copy to clipboard, close with Esc, launch at login
-- **About:** version, Accessibility status, selection test
-
-## Permissions
-
-Glint needs **Accessibility** permission to read the selected text:
-System Settings → Privacy & Security → Accessibility → enable **Glint**.
-
-After enabling it, quit Glint from the menu bar and open it again. Builds are signed ad-hoc, so macOS may reset the permission every time you rebuild from source. If translations stop appearing, remove Glint from the list, add it again, and restart the app.
+<br>
 
 ## Privacy
 
-Selected text is sent to Google Translate's public endpoint to be translated. Nothing else is collected or stored outside your Mac.
+The text you select is sent to Google Translate's public endpoint to be translated. That's it. No accounts, no analytics, no history leaves your Mac.
 
-## Development
+<br>
+
+## For developers
 
 ```bash
-./test_translate.sh "Hello world"                      # test the translation endpoint
-build/Glint.app/Contents/MacOS/Glint --demo            # preview the panel
-build/Glint.app/Contents/MacOS/Glint --settings        # open the settings window
-build/Glint.app/Contents/MacOS/Glint --promo "$PWD/docs/images"   # regenerate the images
+./test_translate.sh "Bonjour tout le monde"                # test the translation endpoint
+build/Glint.app/Contents/MacOS/Glint --demo                # preview the panel
+build/Glint.app/Contents/MacOS/Glint --settings            # open settings directly
+build/Glint.app/Contents/MacOS/Glint --promo "$PWD/docs/images"   # regenerate images and demo.gif
 ```
+
+<br>
 
 ---
 
-## Türkçe
+<details>
+<summary><b>🇹🇷 Türkçe</b></summary>
 
-Glint, menü çubuğunda çalışan bir macOS çeviri uygulaması. Herhangi bir uygulamada metni seçip ⌘'ye bastığınızda çeviri seçimin hemen altında açılır. Kelime kelime anlamlar, sözlük, panel sabitleme, 12 tema ve 133 dil desteği vardır. Arayüz varsayılan olarak İngilizcedir; Ayarlar → Language bölümünden Türkçeye geçebilirsiniz. Kurulum için yukarıdaki **Installation** bölümüne bakın.
+<br>
+
+**Glint**, menü çubuğunda yaşayan küçük bir macOS çeviri uygulamasıdır. Herhangi bir uygulamada metni seçip **⌘**'ye bastığınızda çeviri seçimin hemen altında açılır.
+
+- **Kelime kelime:** her kelimenin türü ve anlamları, dil öğrenenler için
+- **Sabitleme:** paneli ekranın bir köşesine iğneleyin
+- **12 tema**, **133 dil**, otomatik dil algılama
+- Arayüz varsayılan olarak İngilizcedir. **Settings → Language → Türkçe** ile değiştirebilirsiniz.
+
+Kurulum için yukarıdaki [Installation](#installation) bölümüne bakın.
+
+</details>

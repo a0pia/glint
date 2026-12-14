@@ -30,6 +30,7 @@ enum PromoRenderer {
         let dir = URL(fileURLWithPath: outputDirectory)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let panel = TranslationPanel()
+        DemoGIF.render(to: dir.appendingPathComponent("demo.gif"))
 
         let sentence = TranslationContent(
             source: "Learning a new language takes time and patience.",
