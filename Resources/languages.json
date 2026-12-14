@@ -1,0 +1,534 @@
+[
+ {
+  "code": "af",
+  "name": "Afrikanca"
+ },
+ {
+  "code": "sq",
+  "name": "Arnavutça"
+ },
+ {
+  "code": "am",
+  "name": "Amharca"
+ },
+ {
+  "code": "ar",
+  "name": "Arapça"
+ },
+ {
+  "code": "hy",
+  "name": "Ermenice"
+ },
+ {
+  "code": "as",
+  "name": "Assamca"
+ },
+ {
+  "code": "ay",
+  "name": "Aymaraca"
+ },
+ {
+  "code": "az",
+  "name": "Azerice"
+ },
+ {
+  "code": "bm",
+  "name": "Bambara"
+ },
+ {
+  "code": "eu",
+  "name": "Baskça"
+ },
+ {
+  "code": "be",
+  "name": "Belarusça"
+ },
+ {
+  "code": "bn",
+  "name": "Bengalce"
+ },
+ {
+  "code": "bho",
+  "name": "Bhojpuri"
+ },
+ {
+  "code": "bs",
+  "name": "Boşnakça"
+ },
+ {
+  "code": "bg",
+  "name": "Bulgarca"
+ },
+ {
+  "code": "ca",
+  "name": "Katalanca"
+ },
+ {
+  "code": "ceb",
+  "name": "Sebuanoca"
+ },
+ {
+  "code": "ny",
+  "name": "Chichewa"
+ },
+ {
+  "code": "zh-CN",
+  "name": "Çince (Basitleştirilmiş)"
+ },
+ {
+  "code": "zh-TW",
+  "name": "Çince (Geleneksel)"
+ },
+ {
+  "code": "co",
+  "name": "Korsikaca"
+ },
+ {
+  "code": "hr",
+  "name": "Hırvatça"
+ },
+ {
+  "code": "cs",
+  "name": "Çekçe"
+ },
+ {
+  "code": "da",
+  "name": "Danca"
+ },
+ {
+  "code": "dv",
+  "name": "Divehi"
+ },
+ {
+  "code": "doi",
+  "name": "Dogri"
+ },
+ {
+  "code": "nl",
+  "name": "Felemenkçe"
+ },
+ {
+  "code": "en",
+  "name": "İngilizce"
+ },
+ {
+  "code": "eo",
+  "name": "Esperanto"
+ },
+ {
+  "code": "et",
+  "name": "Estonca"
+ },
+ {
+  "code": "ee",
+  "name": "Ewe"
+ },
+ {
+  "code": "tl",
+  "name": "Filipince"
+ },
+ {
+  "code": "fi",
+  "name": "Fince"
+ },
+ {
+  "code": "fr",
+  "name": "Fransızca"
+ },
+ {
+  "code": "fy",
+  "name": "Frizce"
+ },
+ {
+  "code": "gl",
+  "name": "Galiçyaca"
+ },
+ {
+  "code": "ka",
+  "name": "Gürcüce"
+ },
+ {
+  "code": "de",
+  "name": "Almanca"
+ },
+ {
+  "code": "el",
+  "name": "Yunanca"
+ },
+ {
+  "code": "gn",
+  "name": "Guarani"
+ },
+ {
+  "code": "gu",
+  "name": "Güceratça"
+ },
+ {
+  "code": "ht",
+  "name": "Haiti Kreolü"
+ },
+ {
+  "code": "ha",
+  "name": "Hausa"
+ },
+ {
+  "code": "haw",
+  "name": "Hawaii Dili"
+ },
+ {
+  "code": "iw",
+  "name": "İbranice"
+ },
+ {
+  "code": "hi",
+  "name": "Hintçe"
+ },
+ {
+  "code": "hmn",
+  "name": "Hmong"
+ },
+ {
+  "code": "hu",
+  "name": "Macarca"
+ },
+ {
+  "code": "is",
+  "name": "İzlandaca"
+ },
+ {
+  "code": "ig",
+  "name": "İbo"
+ },
+ {
+  "code": "ilo",
+  "name": "İlokano"
+ },
+ {
+  "code": "id",
+  "name": "Endonezce"
+ },
+ {
+  "code": "ga",
+  "name": "İrlandaca"
+ },
+ {
+  "code": "it",
+  "name": "İtalyanca"
+ },
+ {
+  "code": "ja",
+  "name": "Japonca"
+ },
+ {
+  "code": "jw",
+  "name": "Cava Dili"
+ },
+ {
+  "code": "kn",
+  "name": "Kannada"
+ },
+ {
+  "code": "kk",
+  "name": "Kazakça"
+ },
+ {
+  "code": "km",
+  "name": "Kmerce"
+ },
+ {
+  "code": "rw",
+  "name": "Kinyarwanda"
+ },
+ {
+  "code": "gom",
+  "name": "Konkani"
+ },
+ {
+  "code": "ko",
+  "name": "Korece"
+ },
+ {
+  "code": "kri",
+  "name": "Krio"
+ },
+ {
+  "code": "ku",
+  "name": "Kürtçe (Kurmanci)"
+ },
+ {
+  "code": "ckb",
+  "name": "Kürtçe (Sorani)"
+ },
+ {
+  "code": "ky",
+  "name": "Kırgızca"
+ },
+ {
+  "code": "lo",
+  "name": "Laoca"
+ },
+ {
+  "code": "la",
+  "name": "Latince"
+ },
+ {
+  "code": "lv",
+  "name": "Letonca"
+ },
+ {
+  "code": "ln",
+  "name": "Lingala"
+ },
+ {
+  "code": "lt",
+  "name": "Litvanca"
+ },
+ {
+  "code": "lg",
+  "name": "Luganda"
+ },
+ {
+  "code": "lb",
+  "name": "Lüksemburgca"
+ },
+ {
+  "code": "mk",
+  "name": "Makedonca"
+ },
+ {
+  "code": "mai",
+  "name": "Maithili"
+ },
+ {
+  "code": "mg",
+  "name": "Malgaşça"
+ },
+ {
+  "code": "ms",
+  "name": "Malayca"
+ },
+ {
+  "code": "ml",
+  "name": "Malayalam"
+ },
+ {
+  "code": "mt",
+  "name": "Maltaca"
+ },
+ {
+  "code": "mi",
+  "name": "Maori"
+ },
+ {
+  "code": "mr",
+  "name": "Marathi"
+ },
+ {
+  "code": "mni-Mtei",
+  "name": "Meitei"
+ },
+ {
+  "code": "lus",
+  "name": "Mizo"
+ },
+ {
+  "code": "mn",
+  "name": "Moğolca"
+ },
+ {
+  "code": "my",
+  "name": "Birmanca"
+ },
+ {
+  "code": "ne",
+  "name": "Nepalce"
+ },
+ {
+  "code": "no",
+  "name": "Norveççe"
+ },
+ {
+  "code": "or",
+  "name": "Oriya"
+ },
+ {
+  "code": "om",
+  "name": "Oromo"
+ },
+ {
+  "code": "ps",
+  "name": "Peştuca"
+ },
+ {
+  "code": "fa",
+  "name": "Farsça"
+ },
+ {
+  "code": "pl",
+  "name": "Lehçe"
+ },
+ {
+  "code": "pt",
+  "name": "Portekizce"
+ },
+ {
+  "code": "pa",
+  "name": "Pencapça"
+ },
+ {
+  "code": "qu",
+  "name": "Keçuva"
+ },
+ {
+  "code": "ro",
+  "name": "Rumence"
+ },
+ {
+  "code": "ru",
+  "name": "Rusça"
+ },
+ {
+  "code": "sm",
+  "name": "Samoaca"
+ },
+ {
+  "code": "sa",
+  "name": "Sanskritçe"
+ },
+ {
+  "code": "gd",
+  "name": "İskoç Galcesi"
+ },
+ {
+  "code": "nso",
+  "name": "Sepedi"
+ },
+ {
+  "code": "sr",
+  "name": "Sırpça"
+ },
+ {
+  "code": "st",
+  "name": "Sesotho"
+ },
+ {
+  "code": "sn",
+  "name": "Shona"
+ },
+ {
+  "code": "sd",
+  "name": "Sintçe"
+ },
+ {
+  "code": "si",
+  "name": "Seylanca"
+ },
+ {
+  "code": "sk",
+  "name": "Slovakça"
+ },
+ {
+  "code": "sl",
+  "name": "Slovence"
+ },
+ {
+  "code": "so",
+  "name": "Somalice"
+ },
+ {
+  "code": "es",
+  "name": "İspanyolca"
+ },
+ {
+  "code": "su",
+  "name": "Sunda Dili"
+ },
+ {
+  "code": "sw",
+  "name": "Svahili"
+ },
+ {
+  "code": "sv",
+  "name": "İsveççe"
+ },
+ {
+  "code": "tg",
+  "name": "Tacikçe"
+ },
+ {
+  "code": "ta",
+  "name": "Tamilce"
+ },
+ {
+  "code": "tt",
+  "name": "Tatarca"
+ },
+ {
+  "code": "te",
+  "name": "Telugu"
+ },
+ {
+  "code": "th",
+  "name": "Tayca"
+ },
+ {
+  "code": "ti",
+  "name": "Tigrinya"
+ },
+ {
+  "code": "ts",
+  "name": "Tsonga"
+ },
+ {
+  "code": "tr",
+  "name": "Türkçe"
+ },
+ {
+  "code": "tk",
+  "name": "Türkmence"
+ },
+ {
+  "code": "ak",
+  "name": "Twi"
+ },
+ {
+  "code": "uk",
+  "name": "Ukraynaca"
+ },
+ {
+  "code": "ur",
+  "name": "Urduca"
+ },
+ {
+  "code": "ug",
+  "name": "Uygurca"
+ },
+ {
+  "code": "uz",
+  "name": "Özbekçe"
+ },
+ {
+  "code": "vi",
+  "name": "Vietnamca"
+ },
+ {
+  "code": "cy",
+  "name": "Galce"
+ },
+ {
+  "code": "xh",
+  "name": "Xhosa"
+ },
+ {
+  "code": "yi",
+  "name": "Yidiş"
+ },
+ {
+  "code": "yo",
+  "name": "Yoruba"
+ },
+ {
+  "code": "zu",
+  "name": "Zulu"
+ }
+]
