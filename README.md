@@ -1,63 +1,86 @@
-# Hızlı Çeviri
+# Glint
 
-Menü çubuğunda çalışan macOS çeviri yardımcısı. Herhangi bir uygulamada metni seçin, ⌘'ye basın; çeviri metnin hemen altında açılır.
+**Select text, tap ⌘, understand.** Glint is a tiny macOS menu bar translator: select text in any app, tap ⌘, and the translation glints right below your selection. Built for reading foreign text and for language learners who want every word's meaning, not just the sentence.
 
-![Hızlı Çeviri](docs/images/1-hero.png)
+![Glint](docs/images/1-hero.png)
 
-## Özellikler
+## Features
 
-- **Seç + ⌘**, **⌘ + sürükle** veya **⌃⌥T** ile çeviri (hepsi aynı anda çalışabilir)
-- **Kelime kelime:** her kelimenin türü ve anlamları açılır kapanır bir bölümde, dil öğrenenler için
-- **Sözlük:** tek kelimede isim / fiil / sıfat anlamları
-- **Sabitleme:** paneli ekranın bir köşesine iğneleyin, çeviriler hep orada açılsın
-- **12 tema:** 7 koyu, 5 açık
-- 133 dil, otomatik dil algılama ve TR ↔ EN otomatik ters çevirme
+- **Instant triggers:** select + ⌘, ⌘ + drag, or a custom shortcut (default ⌃⌥T). All can work together.
+- **Word by word:** a collapsible list with every word's part of speech and meanings, made for language learners.
+- **Dictionary:** select a single word to see its noun / verb / adjective meanings.
+- **Pin the panel:** pin it to a corner of the screen and every translation opens there.
+- **12 themes:** 7 dark, 5 light, applied instantly.
+- **133 languages:** automatic detection and auto-reverse (TR ↔ EN when the text is already in your target language).
+- **English or Turkish interface:** English by default, switchable in Settings → Language.
 
-![Kelime kelime](docs/images/2-kelime-kelime.png)
-![Temalar](docs/images/3-temalar.png)
-![Ayarlar](docs/images/4-ayarlar.png)
+![Word by word](docs/images/2-word-by-word.png)
+![Themes](docs/images/3-themes.png)
+![Settings](docs/images/4-settings.png)
 
-## Derleme
+## Installation
+
+### Option 1: Download
+
+1. Download `Glint.zip` from the [latest release](https://github.com/a0pia/glint/releases/latest) and unzip it.
+2. Move **Glint.app** to your **Applications** folder.
+3. Glint is not notarized, so macOS blocks the first launch. Right-click Glint.app, choose **Open**, then **Open** again. Or run:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Glint.app
+   ```
+4. Grant **Accessibility** permission when asked (see [Permissions](#permissions)).
+
+### Option 2: Build from source
+
+Requirements: macOS 13+, Apple Silicon, Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-./build.sh            # derler, simgeyi üretir, imzalar ve açar
-./build.sh --no-open  # yalnızca derler
+git clone https://github.com/a0pia/glint.git
+cd glint
+./build.sh             # builds, generates the icon, signs ad-hoc and opens build/Glint.app
+./build.sh --no-open   # build only
 ```
 
-Gereksinim: macOS 13+, Xcode Komut Satırı Araçları (Apple Silicon).
+Then move `build/Glint.app` to `/Applications` and grant Accessibility permission.
 
-## Kullanım
+## Usage
 
-| Tetikleyici | Nasıl |
+| Trigger | How |
 |---|---|
-| Seç + ⌘ | Metni seçin, ⌘'ye tek başına basıp bırakın (ayarlardan çift ⌘ yapılabilir) |
-| ⌘ + sürükle | ⌘ basılıyken fareyle metin seçin |
-| Özel kısayol | Metni seçin, kısayola basın (varsayılan ⌃⌥T, ayarlardan değiştirilebilir) |
+| Select + ⌘ | Select text, then tap ⌘ on its own (can be switched to double ⌘) |
+| ⌘ + drag | Hold ⌘ while selecting text with the mouse |
+| Shortcut | Select text, press the shortcut (default ⌃⌥T, change it in Settings) |
 
-Panelde: `[ KOPYALA ]` veya ⌘E kopyalar, Esc ya da dışarı tıklama kapatır.
+In the panel: `[ COPY ]` or ⌘E copies, 📌 pins the panel, Esc or clicking outside closes it.
 
-Ayarlar: menü çubuğu simgesi → **Ayarlar…** (⌘,)
-- **DİL:** 133 dil, arama, kaynak dil (otomatik/sabit), otomatik ters çevirme (TR↔EN)
-- **GÖRÜNÜM:** 12 tema (koyu + açık), panel genişliği, yazı boyutu, görünür öğeler
-- **DAVRANIŞ:** tetikleyiciler, kelime kelime çeviri, panoya otomatik kopyalama, Esc ile kapatma, açılışta başlatma
-- **HAKKINDA:** sürüm, erişilebilirlik izni durumu, seçim testi
+**Settings** (menu bar icon → Settings…, or ⌘,):
+- **Language:** interface language, target and source language, 133 languages with search, auto-reverse
+- **Appearance:** 12 themes, panel width, font size, visible elements
+- **Behavior:** triggers, word by word, copy to clipboard, close with Esc, launch at login
+- **About:** version, Accessibility status, selection test
 
-## İzinler
+## Permissions
 
-Seçili metni okumak için **Erişilebilirlik** izni gerekir:
-Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik.
+Glint needs **Accessibility** permission to read the selected text:
+System Settings → Privacy & Security → Accessibility → enable **Glint**.
 
-Uygulama ad-hoc imzalı olduğu için her yeniden derlemede izin düşebilir. Uygulamayı `/Applications` klasörüne taşıyıp izni bir kez vermek en sorunsuz yoldur.
+After enabling it, quit Glint from the menu bar and open it again. Builds are signed ad-hoc, so macOS may reset the permission every time you rebuild from source. If translations stop appearing, remove Glint from the list, add it again, and restart the app.
 
-## Test
+## Privacy
+
+Selected text is sent to Google Translate's public endpoint to be translated. Nothing else is collected or stored outside your Mac.
+
+## Development
 
 ```bash
-./test_translate.sh "Hello world"                       # çeviri uç noktası
-"build/Hızlı Çeviri.app/Contents/MacOS/HizliCeviri" --demo      # panel önizlemesi
-"build/Hızlı Çeviri.app/Contents/MacOS/HizliCeviri" --settings  # ayar penceresi
-"build/Hızlı Çeviri.app/Contents/MacOS/HizliCeviri" --promo "$PWD/docs/images"  # tanıtım görselleri
+./test_translate.sh "Hello world"                      # test the translation endpoint
+build/Glint.app/Contents/MacOS/Glint --demo            # preview the panel
+build/Glint.app/Contents/MacOS/Glint --settings        # open the settings window
+build/Glint.app/Contents/MacOS/Glint --promo "$PWD/docs/images"   # regenerate the images
 ```
 
-## Gizlilik
+---
 
-Seçili metin çeviri için Google Translate'in herkese açık uç noktasına gönderilir. Başka hiçbir veri toplanmaz.
+## Türkçe
+
+Glint, menü çubuğunda çalışan bir macOS çeviri uygulaması. Herhangi bir uygulamada metni seçip ⌘'ye bastığınızda çeviri seçimin hemen altında açılır. Kelime kelime anlamlar, sözlük, panel sabitleme, 12 tema ve 133 dil desteği vardır. Arayüz varsayılan olarak İngilizcedir; Ayarlar → Language bölümünden Türkçeye geçebilirsiniz. Kurulum için yukarıdaki **Installation** bölümüne bakın.

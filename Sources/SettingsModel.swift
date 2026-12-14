@@ -8,9 +8,9 @@ enum CommandTap: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .off: return "KAPALI"
-        case .single: return "TEK ⌘"
-        case .double: return "ÇİFT ⌘"
+        case .off: return L("OFF", "KAPALI")
+        case .single: return L("SINGLE ⌘", "TEK ⌘")
+        case .double: return L("DOUBLE ⌘", "ÇİFT ⌘")
         }
     }
 }
@@ -55,6 +55,9 @@ final class SettingsModel: ObservableObject {
     static let didChange = Notification.Name("SettingsModelDidChange")
 
     private let defaults = UserDefaults.standard
+
+    // ARAYÜZ DİLİ
+    @Published var appLanguage: AppLanguage { didSet { save("appLanguage", appLanguage.rawValue) } }
 
     // DİL
     @Published var targetLanguage: String { didSet { save("targetLanguage", targetLanguage); pushRecent(targetLanguage) } }
@@ -106,13 +109,15 @@ final class SettingsModel: ObservableObject {
     private init() {
         let d = UserDefaults.standard
         d.register(defaults: [
-            "targetLanguage": "tr", "sourceLanguage": "auto", "autoReverse": true,
+            "appLanguage": "en",
+            "targetLanguage": Locale.preferredLanguages.first.map { String($0.prefix(2)) }.flatMap { $0 == "en" ? "tr" : $0 } ?? "tr", "sourceLanguage": "auto", "autoReverse": true,
             "panelWidth": 460.0, "fontSize": 13.0,
             "showSource": true, "showLanguageLabel": true, "showCommandBadge": true,
             "dragTrigger": true, "commandTap": CommandTap.single.rawValue,
             "shortcutTrigger": true, "wordByWord": true, "wordsExpanded": false,
             "autoCopy": false, "escToClose": true
         ])
+        appLanguage = AppLanguage(rawValue: d.string(forKey: "appLanguage") ?? "") ?? .en
         targetLanguage = d.string(forKey: "targetLanguage") ?? "tr"
         sourceLanguage = d.string(forKey: "sourceLanguage") ?? "auto"
         autoReverse = d.bool(forKey: "autoReverse")

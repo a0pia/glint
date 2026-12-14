@@ -34,7 +34,7 @@ enum PromoRenderer {
         let sentence = TranslationContent(
             source: "Learning a new language takes time and patience.",
             translation: "Yeni bir dil öğrenmek zaman ve sabır ister.",
-            error: nil, sourceLanguage: "İngilizce", targetLanguage: "Türkçe")
+            error: nil, sourceLanguage: LanguageCatalog.name(for: "en"), targetLanguage: LanguageCatalog.name(for: "tr"))
 
         // 1) Kahraman görseli: metin seçimi + hemen altında panel.
         panel.themeOverride = .acid
@@ -42,8 +42,9 @@ enum PromoRenderer {
         var hero = sentence
         hero.words = demoWords
         if let image = panel.snapshot(hero) {
-            save(compose(title: "Hızlı Çeviri",
-                         subtitle: "Metni seç, ⌘'ye bas — çeviri metnin hemen altında açılır.",
+            save(compose(title: "Glint",
+                         subtitle: L("Select text, tap ⌘ — the translation appears right below it.",
+                                     "Metni seç, ⌘'ye bas — çeviri metnin hemen altında açılır."),
                          dark: true) { rect in
                 drawFakeDocument(in: rect, panel: image)
             }, to: dir.appendingPathComponent("1-hero.png"))
@@ -53,11 +54,12 @@ enum PromoRenderer {
         panel.themeOverride = .sky
         panel.expandedOverride = true
         if let image = panel.snapshot(hero) {
-            save(compose(title: "Kelime kelime öğren",
-                         subtitle: "Her kelimenin türü ve anlamları tek tıkla açılır.",
+            save(compose(title: L("Learn word by word", "Kelime kelime öğren"),
+                         subtitle: L("Every word's part of speech and meanings, one click away.",
+                                     "Her kelimenin türü ve anlamları tek tıkla açılır."),
                          dark: false) { rect in
                 drawCentered(image, in: rect, maxHeight: rect.height - 20)
-            }, to: dir.appendingPathComponent("2-kelime-kelime.png"))
+            }, to: dir.appendingPathComponent("2-word-by-word.png"))
         }
 
         // 3) Temalar.
@@ -65,16 +67,18 @@ enum PromoRenderer {
         panel.expandedOverride = false
         let short = TranslationContent(source: "Good morning, have a nice day!",
                                        translation: "Günaydın, iyi günler!",
-                                       error: nil, sourceLanguage: "İngilizce", targetLanguage: "Türkçe")
+                                       error: nil, sourceLanguage: LanguageCatalog.name(for: "en"),
+                                       targetLanguage: LanguageCatalog.name(for: "tr"))
         for theme in ThemePreset.all {
             panel.themeOverride = theme
             if let image = panel.snapshot(short) { shots.append(image) }
         }
-        save(compose(title: "\(ThemePreset.all.count) tema",
-                     subtitle: "Koyu ve açık temalar; değişiklik açık panele anında uygulanır.",
+        save(compose(title: L("\(ThemePreset.all.count) themes", "\(ThemePreset.all.count) tema"),
+                     subtitle: L("Dark and light themes, applied instantly to the open panel.",
+                                 "Koyu ve açık temalar; değişiklik açık panele anında uygulanır."),
                      dark: true) { rect in
             drawGrid(shots, in: rect, columns: 4)
-        }, to: dir.appendingPathComponent("3-temalar.png"))
+        }, to: dir.appendingPathComponent("3-themes.png"))
 
         // 4) Ayarlar penceresi.
         settingsView.frame = NSRect(x: 0, y: 0, width: 760, height: 560)
@@ -84,29 +88,30 @@ enum PromoRenderer {
         host.orderFrontRegardless()
         RunLoop.current.run(until: Date().addingTimeInterval(0.5))
         if let image = renderLayer(of: settingsView, scale: 2) {
-            save(compose(title: "Her şey ayarlanabilir",
-                         subtitle: "133 dil · tetikleyiciler · panel boyutu · sabitleme",
+            save(compose(title: L("Make it yours", "Her şey ayarlanabilir"),
+                         subtitle: L("133 languages · triggers · panel size · pinning",
+                                     "133 dil · tetikleyiciler · panel boyutu · sabitleme"),
                          dark: true) { rect in
                 drawCentered(image, in: rect, maxHeight: rect.height - 10, corner: 12)
-            }, to: dir.appendingPathComponent("4-ayarlar.png"))
+            }, to: dir.appendingPathComponent("4-settings.png"))
         }
         host.orderOut(nil)
     }
 
     private static let demoWords = [
         WordPair(word: "Learning", translation: "öğrenme", meanings: [
-            DictionaryEntry(partOfSpeech: "isim", terms: ["öğrenme", "bilgi", "öğrenim", "ilim"])]),
+            DictionaryEntry(partOfSpeech: L("noun", "isim"), terms: ["öğrenme", "bilgi", "öğrenim", "ilim"])]),
         WordPair(word: "new", translation: "yeni", meanings: [
-            DictionaryEntry(partOfSpeech: "sıfat", terms: ["yeni", "taze", "modern", "acemi"])]),
+            DictionaryEntry(partOfSpeech: L("adjective", "sıfat"), terms: ["yeni", "taze", "modern", "acemi"])]),
         WordPair(word: "language", translation: "dil", meanings: [
-            DictionaryEntry(partOfSpeech: "isim", terms: ["dil", "lisan", "anlatım", "üslup"])]),
+            DictionaryEntry(partOfSpeech: L("noun", "isim"), terms: ["dil", "lisan", "anlatım", "üslup"])]),
         WordPair(word: "takes", translation: "alır", meanings: [
-            DictionaryEntry(partOfSpeech: "fiil", terms: ["almak", "götürmek", "sürmek", "gerektirmek"])]),
+            DictionaryEntry(partOfSpeech: L("verb", "fiil"), terms: ["almak", "götürmek", "sürmek", "gerektirmek"])]),
         WordPair(word: "time", translation: "zaman", meanings: [
-            DictionaryEntry(partOfSpeech: "isim", terms: ["zaman", "süre", "vakit", "kez"]),
-            DictionaryEntry(partOfSpeech: "fiil", terms: ["zamanlamak", "süre tutmak"])]),
+            DictionaryEntry(partOfSpeech: L("noun", "isim"), terms: ["zaman", "süre", "vakit", "kez"]),
+            DictionaryEntry(partOfSpeech: L("verb", "fiil"), terms: ["zamanlamak", "süre tutmak"])]),
         WordPair(word: "patience", translation: "sabır", meanings: [
-            DictionaryEntry(partOfSpeech: "isim", terms: ["sabır", "tahammül", "dayanıklılık"])])
+            DictionaryEntry(partOfSpeech: L("noun", "isim"), terms: ["sabır", "tahammül", "dayanıklılık"])])
     ]
 
     // MARK: - Çizim
@@ -227,6 +232,6 @@ enum PromoRenderer {
     private static func save(_ rep: NSBitmapImageRep, to url: URL) {
         guard let png = rep.representation(using: .png, properties: [:]) else { return }
         try? png.write(to: url)
-        print("Yazıldı: \(url.path)")
+        print("Wrote \(url.path)")
     }
 }

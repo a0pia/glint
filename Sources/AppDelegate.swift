@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = item.button {
             let image = NSImage(systemSymbolName: "character.book.closed.fill",
-                                accessibilityDescription: "Hızlı Çeviri")
+                                accessibilityDescription: "Glint")
             image?.isTemplate = true
             button.image = image
         }
@@ -37,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         syncMonitor()
         settingsObserver = NotificationCenter.default.addObserver(forName: SettingsModel.didChange,
                                                                   object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.syncMonitor() }
+            MainActor.assumeIsolated { self?.syncMonitor(); self?.installMainMenu() }
         }
 
         monitor.onSelection = { [weak self] in
@@ -49,7 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let args = CommandLine.arguments
         if let index = args.firstIndex(of: "--promo"), index + 1 < args.count {
             let settingsView = NSHostingView(rootView: SettingsRootView(
-                settings: .shared, ui: { let ui = SettingsUIState(); ui.tab = "GÖRÜNÜM"; return ui }(),
+                settings: .shared, ui: { let ui = SettingsUIState(); ui.tab = "appearance"; return ui }(),
                 actions: SettingsActions(testSelection: { nil }, isTrusted: { true }, requestAccess: {})))
             PromoRenderer.run(outputDirectory: args[index + 1], settingsView: settingsView)
             NSApp.terminate(nil)
@@ -78,19 +78,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         monitor.commandTap = settings.commandTap
         monitor.shortcutEnabled = settings.shortcutTrigger
         monitor.shortcut = settings.shortcut
-        statusItem?.button?.toolTip = "Hızlı Çeviri — \(triggerHint)"
+        statusItem?.button?.toolTip = "Glint — \(triggerHint)"
     }
 
     private var triggerHint: String {
         var parts: [String] = []
-        if settings.dragTrigger { parts.append("⌘ + sürükle") }
+        if settings.dragTrigger { parts.append(L("⌘ + drag", "⌘ + sürükle")) }
         switch settings.commandTap {
-        case .single: parts.append("seç + ⌘")
-        case .double: parts.append("seç + ⌘⌘")
+        case .single: parts.append(L("select + ⌘", "seç + ⌘"))
+        case .double: parts.append(L("select + ⌘⌘", "seç + ⌘⌘"))
         case .off: break
         }
-        if settings.shortcutTrigger { parts.append("seç + \(settings.shortcut.display)") }
-        return parts.isEmpty ? "tetikleyici kapalı" : parts.joined(separator: " · ")
+        if settings.shortcutTrigger { parts.append(L("select + ", "seç + ") + settings.shortcut.display) }
+        return parts.isEmpty ? L("no trigger enabled", "tetikleyici kapalı") : parts.joined(separator: " · ")
     }
 
     /// Ayar penceresinde ⌘W, ⌘Q ve düzenleme kısayollarının çalışması için.
@@ -99,22 +99,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        let prefs = NSMenuItem(title: "Ayarlar…", action: #selector(openSettings), keyEquivalent: ",")
+        let prefs = NSMenuItem(title: L("Settings…", "Ayarlar…"), action: #selector(openSettings), keyEquivalent: ",")
         prefs.target = self
         appMenu.addItem(prefs)
         appMenu.addItem(.separator())
-        appMenu.addItem(NSMenuItem(title: "Pencereyi Kapat", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
-        appMenu.addItem(NSMenuItem(title: "Çıkış", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        appMenu.addItem(NSMenuItem(title: L("Close Window", "Pencereyi Kapat"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
+        appMenu.addItem(NSMenuItem(title: L("Quit Glint", "Glint'ten Çık"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         appItem.submenu = appMenu
         main.addItem(appItem)
 
         let editItem = NSMenuItem()
-        let editMenu = NSMenu(title: "Düzen")
-        editMenu.addItem(NSMenuItem(title: "Geri Al", action: Selector(("undo:")), keyEquivalent: "z"))
-        editMenu.addItem(NSMenuItem(title: "Kes", action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
-        editMenu.addItem(NSMenuItem(title: "Kopyala", action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
-        editMenu.addItem(NSMenuItem(title: "Yapıştır", action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
-        editMenu.addItem(NSMenuItem(title: "Tümünü Seç", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
+        let editMenu = NSMenu(title: L("Edit", "Düzen"))
+        editMenu.addItem(NSMenuItem(title: L("Undo", "Geri Al"), action: Selector(("undo:")), keyEquivalent: "z"))
+        editMenu.addItem(NSMenuItem(title: L("Cut", "Kes"), action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
+        editMenu.addItem(NSMenuItem(title: L("Copy", "Kopyala"), action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
+        editMenu.addItem(NSMenuItem(title: L("Paste", "Yapıştır"), action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
+        editMenu.addItem(NSMenuItem(title: L("Select All", "Tümünü Seç"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
         editItem.submenu = editMenu
         main.addItem(editItem)
 
@@ -128,8 +128,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             TranslationContent(source: "The quick brown fox jumps over the lazy dog.",
                                translation: "Hızlı kahverengi tilki tembel köpeğin üzerinden atlar.",
                                error: nil,
-                               sourceLanguage: "İngilizce",
-                               targetLanguage: "Türkçe",
+                               sourceLanguage: LanguageCatalog.name(for: "en"),
+                               targetLanguage: LanguageCatalog.name(for: "tr"),
                                words: [WordPair(word: "quick", translation: "hızlı"),
                                        WordPair(word: "brown", translation: "kahverengi"),
                                        WordPair(word: "fox", translation: "tilki"),
@@ -216,7 +216,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let header = NSMenuItem(title: "Hızlı Çeviri", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: "Glint", action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
 
@@ -226,14 +226,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         if lastResult != nil {
-            let show = NSMenuItem(title: "Son çeviriyi göster", action: #selector(showLastResult), keyEquivalent: "")
+            let show = NSMenuItem(title: L("Show last translation", "Son çeviriyi göster"), action: #selector(showLastResult), keyEquivalent: "")
             show.target = self
             menu.addItem(show)
             menu.addItem(.separator())
         }
 
         let current = settings.targetLanguage
-        let languageItem = NSMenuItem(title: "Hedef dil: \(LanguageCatalog.name(for: current))", action: nil, keyEquivalent: "")
+        let languageItem = NSMenuItem(title: L("Translate to: ", "Hedef dil: ") + LanguageCatalog.name(for: current), action: nil, keyEquivalent: "")
         let submenu = NSMenu()
         var codes = settings.recentLanguages
         for code in Self.quickLanguages where !codes.contains(code) { codes.append(code) }
@@ -246,7 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             submenu.addItem(item)
         }
         submenu.addItem(.separator())
-        let more = NSMenuItem(title: "Tüm diller…", action: #selector(openSettings), keyEquivalent: "")
+        let more = NSMenuItem(title: L("All languages…", "Tüm diller…"), action: #selector(openSettings), keyEquivalent: "")
         more.target = self
         submenu.addItem(more)
         languageItem.submenu = submenu
@@ -255,22 +255,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         if !reader.isTrusted {
-            let trustItem = NSMenuItem(title: "Erişilebilirlik izni ver…", action: #selector(openAccessibilitySettings), keyEquivalent: "")
+            let trustItem = NSMenuItem(title: L("Grant Accessibility permission…", "Erişilebilirlik izni ver…"), action: #selector(openAccessibilitySettings), keyEquivalent: "")
             trustItem.target = self
             menu.addItem(trustItem)
         }
 
-        let pin = NSMenuItem(title: "Paneli sabitle", action: #selector(togglePinned), keyEquivalent: "")
+        let pin = NSMenuItem(title: L("Pin panel", "Paneli sabitle"), action: #selector(togglePinned), keyEquivalent: "")
         pin.target = self
         pin.state = settings.panelPinned ? .on : .off
         menu.addItem(pin)
 
-        let prefs = NSMenuItem(title: "Ayarlar…", action: #selector(openSettings), keyEquivalent: ",")
+        let prefs = NSMenuItem(title: L("Settings…", "Ayarlar…"), action: #selector(openSettings), keyEquivalent: ",")
         prefs.target = self
         menu.addItem(prefs)
         menu.addItem(.separator())
 
-        menu.addItem(NSMenuItem(title: "Çıkış", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: L("Quit", "Çıkış"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     @objc private func togglePinned() {

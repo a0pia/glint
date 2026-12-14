@@ -18,7 +18,6 @@ private class FlippedView: NSView {
     override var isFlipped: Bool { true }
 }
 
-private let trLocale = Locale(identifier: "tr_TR")
 
 private func mono(_ size: CGFloat, _ weight: NSFont.Weight = .regular) -> NSFont {
     .monospacedSystemFont(ofSize: size, weight: weight)
@@ -26,7 +25,7 @@ private func mono(_ size: CGFloat, _ weight: NSFont.Weight = .regular) -> NSFont
 
 /// Etiket stili: SF Mono, BÜYÜK HARF, +1.2 harf aralığı.
 private func labelString(_ text: String, size: CGFloat = 9, color: NSColor, weight: NSFont.Weight = .medium) -> NSAttributedString {
-    NSAttributedString(string: text.uppercased(with: trLocale),
+    NSAttributedString(string: upper(text),
                        attributes: [.font: mono(size, weight), .foregroundColor: color, .kern: 1.2])
 }
 
@@ -284,15 +283,15 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
         bodyScroll.verticalScrollElasticity = .none
         bodyScroll.documentView = bodyTextView
 
-        copyButton.label = "KOPYALA"
+        copyButton.label = L("COPY", "KOPYALA")
         copyButton.target = self
         copyButton.action = #selector(copyTranslation)
-        copyButton.toolTip = "Çeviriyi kopyala (⌘E)"
+        copyButton.toolTip = L("Copy translation (⌘E)", "Çeviriyi kopyala (⌘E)")
 
         closeButton.isBordered = false
         closeButton.target = self
         closeButton.action = #selector(closeAction)
-        closeButton.toolTip = "Kapat (Esc)"
+        closeButton.toolTip = L("Close (Esc)", "Kapat (Esc)")
 
         pinButton.isBordered = false
         pinButton.imagePosition = .imageOnly
@@ -317,16 +316,16 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
 
         closeButton.attributedTitle = labelString("✕", size: 11, color: theme.secondary)
         let pinned = settings.panelPinned
-        let pinImage = NSImage(systemSymbolName: pinned ? "pin.fill" : "pin", accessibilityDescription: "Sabitle")?
+        let pinImage = NSImage(systemSymbolName: pinned ? "pin.fill" : "pin", accessibilityDescription: L("Pin", "Sabitle"))?
             .withSymbolConfiguration(.init(pointSize: 10, weight: .semibold))
         pinButton.image = pinImage
         pinButton.contentTintColor = pinned ? accent : theme.secondary
-        pinButton.toolTip = pinned ? "Sabitlemeyi kaldır — panel yine seçimin altında açılır"
-                                   : "Buraya sabitle — çeviriler hep bu konumda açılır (başlıktan sürükleyin)"
+        pinButton.toolTip = pinned ? L("Unpin — the panel opens under the selection again", "Sabitlemeyi kaldır — panel yine seçimin altında açılır")
+                                   : L("Pin here — translations always open at this spot (drag by the header)", "Buraya sabitle — çeviriler hep bu konumda açılır (başlıktan sürükleyin)")
         copyButton.accent = accent
         copyButton.onAccent = theme.onAccent
         appearance = NSAppearance(named: theme.isLight ? .aqua : .darkAqua)
-        copyButton.label = copied ? "KOPYALANDI" : "KOPYALA"
+        copyButton.label = copied ? L("COPIED", "KOPYALANDI") : L("COPY", "KOPYALA")
         shortcutLabel.attributedStringValue = labelString("⌘E", color: accent)
 
         guard let content else { return }
@@ -391,7 +390,7 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
     }
 
     private func headerText(for content: TranslationContent) -> String {
-        if content.error != nil { return "HATA" }
+        if content.error != nil { return L("ERROR", "HATA") }
         if content.isLoading || content.sourceLanguage.isEmpty { return "› \(content.targetLanguage)" }
         return "\(content.sourceLanguage) › \(content.targetLanguage)"
     }
@@ -403,11 +402,11 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
 
         let text: NSAttributedString
         if content.isLoading {
-            text = NSAttributedString(string: "ÇEVİRİLİYOR " + (cursorVisible ? "▌" : " "),
+            text = NSAttributedString(string: L("TRANSLATING ", "ÇEVİRİLİYOR ") + (cursorVisible ? "▌" : " "),
                                       attributes: [.font: mono(11, .medium), .foregroundColor: accent,
                                                    .kern: 1.2, .paragraphStyle: paragraph])
         } else if let error = content.error {
-            text = NSAttributedString(string: "HATA: " + error.uppercased(with: trLocale),
+            text = NSAttributedString(string: L("ERROR: ", "HATA: ") + upper(error),
                                       attributes: [.font: mono(11, .semibold), .foregroundColor: ThemePreset.error,
                                                    .kern: 1.2, .paragraphStyle: paragraph])
         } else {
@@ -430,15 +429,15 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
         row.headIndent = 0
 
         func caption(_ title: String) {
-            body.append(NSAttributedString(string: "\n" + title.uppercased(with: trLocale) + "\n",
+            body.append(NSAttributedString(string: "\n" + upper(title) + "\n",
                                            attributes: [.font: mono(9, .medium), .foregroundColor: theme.secondary,
                                                         .kern: 1.2, .paragraphStyle: spacing]))
         }
 
         if !content.dictionary.isEmpty {
-            caption("SÖZLÜK")
+            caption(L("DICTIONARY", "SÖZLÜK"))
             for entry in content.dictionary {
-                body.append(NSAttributedString(string: entry.partOfSpeech.uppercased(with: trLocale) + "  ",
+                body.append(NSAttributedString(string: upper(entry.partOfSpeech) + "  ",
                                                attributes: [.font: mono(small - 1, .semibold), .foregroundColor: accent,
                                                             .kern: 0.8, .paragraphStyle: row]))
                 body.append(NSAttributedString(string: entry.terms.joined(separator: ", ") + "\n",
@@ -450,7 +449,7 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
         if content.wordsLoading || !content.words.isEmpty {
             let expanded = expandedOverride ?? settings.wordsExpanded
             let count = content.wordsLoading ? "…" : "\(content.words.count)"
-            let toggle = (expanded ? "▾ " : "▸ ") + "KELİME KELİME · \(count)"
+            let toggle = (expanded ? "▾ " : "▸ ") + L("WORD BY WORD", "KELİME KELİME") + " · \(count)"
             body.append(NSAttributedString(string: "\n", attributes: [.font: mono(9), .paragraphStyle: spacing]))
             body.append(NSAttributedString(string: toggle,
                                            attributes: [.font: mono(9, .semibold), .foregroundColor: accent,
@@ -461,7 +460,7 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
             if expanded {
                 let indent = NSMutableParagraphStyle()
                 indent.firstLineHeadIndent = 14
-                indent.headIndent = 14 + 7 * 8
+                indent.headIndent = 14 + 10 * 7
                 indent.lineHeightMultiple = 1.2
                 let wordStyle = NSMutableParagraphStyle()
                 wordStyle.paragraphSpacingBefore = 6
@@ -476,8 +475,8 @@ final class TranslationPanel: NSPanel, NSTextViewDelegate {
                                                    attributes: [.font: mono(small), .foregroundColor: theme.text,
                                                                 .paragraphStyle: wordStyle]))
                     for entry in pair.meanings.prefix(3) {
-                        let pos = entry.partOfSpeech.uppercased(with: trLocale)
-                        let label = pos.count < 7 ? pos + String(repeating: " ", count: 7 - pos.count) : pos
+                        let pos = upper(entry.partOfSpeech)
+                        let label = pos.count < 10 ? pos + String(repeating: " ", count: 10 - pos.count) : pos
                         body.append(NSAttributedString(string: label + " ", attributes: [
                             .font: mono(small - 2, .medium), .foregroundColor: theme.secondary,
                             .kern: 0.6, .paragraphStyle: indent]))

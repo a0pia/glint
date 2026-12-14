@@ -9,7 +9,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 560),
                               styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
                               backing: .buffered, defer: false)
-        window.title = "Hızlı Çeviri — Ayarlar"
+        window.title = L("Glint — Settings", "Glint — Ayarlar")
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.backgroundColor = NSColor(hex: 0x141414)
@@ -34,7 +34,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
 /// Görünümlerin geçici durumu (komut satırı derlemesinde `@State` makrosu yok).
 final class SettingsUIState: ObservableObject {
-    @Published var tab: String = "DİL"
+    @Published var tab: String = "language"
     @Published var query = ""
     @Published var editingSource = false
     @Published var recording = false
@@ -67,7 +67,7 @@ private struct Caption: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text.uppercased(with: Locale(identifier: "tr_TR")))
+        Text(upper(text))
             .font(Style.mono(9, .medium)).kerning(1.2).foregroundColor(Style.dim)
     }
 }
@@ -93,12 +93,12 @@ private struct ToggleRow: View {
         Button { isOn.toggle() } label: {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title.uppercased(with: Locale(identifier: "tr_TR")))
+                    Text(upper(title))
                         .font(Style.mono(11, .medium)).kerning(0.8).foregroundColor(.white)
                     if let note { Text(note).font(Style.mono(10)).foregroundColor(Style.dim) }
                 }
                 Spacer()
-                Text(isOn ? "[ AÇIK ]" : "[ KAPALI ]")
+                Text(isOn ? L("[ ON ]", "[ AÇIK ]") : L("[ OFF ]", "[ KAPALI ]"))
                     .font(Style.mono(10, .semibold)).kerning(1)
                     .foregroundColor(isOn ? accent : Style.dim)
             }
@@ -130,7 +130,15 @@ private struct Chip: View {
 // MARK: - Kök görünüm
 
 private enum Tab: String, CaseIterable {
-    case language = "DİL", appearance = "GÖRÜNÜM", behavior = "DAVRANIŞ", about = "HAKKINDA"
+    case language = "language", appearance = "appearance", behavior = "behavior", about = "about"
+    var title: String {
+        switch self {
+        case .language: return L("LANGUAGE", "DİL")
+        case .appearance: return L("APPEARANCE", "GÖRÜNÜM")
+        case .behavior: return L("BEHAVIOR", "DAVRANIŞ")
+        case .about: return L("ABOUT", "HAKKINDA")
+        }
+    }
 }
 
 struct SettingsRootView: View {
@@ -144,12 +152,12 @@ struct SettingsRootView: View {
     var body: some View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
-                Caption("HIZLI ÇEVİRİ").padding(.bottom, 18).padding(.leading, 12)
+                Caption("GLINT").padding(.bottom, 18).padding(.leading, 12)
                 ForEach(Tab.allCases, id: \.self) { item in
                     Button { ui.tab = item.rawValue } label: {
                         HStack(spacing: 8) {
                             Rectangle().fill(tab == item ? accent : .clear).frame(width: 2, height: 14)
-                            Text(item.rawValue).font(Style.mono(11, .semibold)).kerning(1.2)
+                            Text(item.title).font(Style.mono(11, .semibold)).kerning(1.2)
                                 .foregroundColor(tab == item ? .white : Style.dim)
                             Spacer()
                         }
@@ -198,7 +206,15 @@ private struct LanguageTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Caption("SON KULLANILAN")
+                Caption(L("INTERFACE", "ARAYÜZ"))
+                ForEach(AppLanguage.allCases) { lang in
+                    Chip(title: lang.title, selected: settings.appLanguage == lang, accent: accent) {
+                        settings.appLanguage = lang
+                    }
+                }
+            }
+            HStack(spacing: 8) {
+                Caption(L("RECENT", "SON KULLANILAN"))
                 ForEach(settings.recentLanguages, id: \.self) { code in
                     Chip(title: code.split(separator: "-").first.map { $0.uppercased() } ?? code,
                          selected: !editingSource && settings.targetLanguage == code, accent: accent) {
@@ -209,16 +225,16 @@ private struct LanguageTab: View {
             }
 
             HStack(spacing: 8) {
-                Chip(title: "HEDEF: \(LanguageCatalog.name(for: settings.targetLanguage).uppercased(with: Locale(identifier: "tr_TR")))",
+                Chip(title: L("TARGET: ", "HEDEF: ") + upper(LanguageCatalog.name(for: settings.targetLanguage)),
                      selected: !editingSource, accent: accent) { editingSource = false }
-                Chip(title: "KAYNAK: \(LanguageCatalog.name(for: settings.sourceLanguage).uppercased(with: Locale(identifier: "tr_TR")))",
+                Chip(title: L("SOURCE: ", "KAYNAK: ") + upper(LanguageCatalog.name(for: settings.sourceLanguage)),
                      selected: editingSource, accent: accent) { editingSource = true }
                 if editingSource && settings.sourceLanguage != "auto" {
-                    Chip(title: "OTOMATİĞE DÖN", selected: false, accent: accent) { settings.sourceLanguage = "auto" }
+                    Chip(title: L("BACK TO AUTO", "OTOMATİĞE DÖN"), selected: false, accent: accent) { settings.sourceLanguage = "auto" }
                 }
             }
 
-            TextField("Dil ara…", text: $ui.query)
+            TextField(L("Search languages…", "Dil ara…"), text: $ui.query)
                 .textFieldStyle(.plain)
                 .font(Style.mono(12))
                 .padding(.horizontal, 10).padding(.vertical, 8)
@@ -236,7 +252,7 @@ private struct LanguageTab: View {
                             HStack {
                                 Text(language.shortCode).font(Style.mono(10, .semibold)).kerning(1)
                                     .foregroundColor(selected ? accent : Style.dim).frame(width: 46, alignment: .leading)
-                                Text(language.name).font(Style.mono(12)).foregroundColor(.white)
+                                Text(language.displayName).font(Style.mono(12)).foregroundColor(.white)
                                 Spacer()
                                 if selected { Text("●").font(Style.mono(10)).foregroundColor(accent) }
                             }
@@ -251,8 +267,8 @@ private struct LanguageTab: View {
             }
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Style.line, lineWidth: 1))
 
-            ToggleRow(title: "Otomatik ters çevir",
-                      note: "Metin zaten hedef dildeyse TR ↔ EN çevrilir.",
+            ToggleRow(title: L("Auto-reverse", "Otomatik ters çevir"),
+                      note: L("If the text is already in the target language, translate TR ↔ EN.", "Metin zaten hedef dildeyse TR ↔ EN çevrilir."),
                       isOn: $settings.autoReverse, accent: accent)
         }
     }
@@ -267,8 +283,8 @@ private struct MiniPanel: View {
         let accent = Color(nsColor: theme.accent)
         VStack(alignment: .leading, spacing: 6) {
             Text("EN › TR").font(Style.mono(8, .medium)).kerning(1).foregroundColor(Color(nsColor: theme.secondary))
-            Text("Merhaba dünya").font(Style.mono(min(fontSize, 13))).foregroundColor(Color(nsColor: theme.text))
-            Text("[ KOPYALA ]").font(Style.mono(8, .semibold)).foregroundColor(accent)
+            Text(L("Hello world", "Merhaba dünya")).font(Style.mono(min(fontSize, 13))).foregroundColor(Color(nsColor: theme.text))
+            Text(L("[ COPY ]", "[ KOPYALA ]")).font(Style.mono(8, .semibold)).foregroundColor(accent)
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -286,14 +302,14 @@ private struct AppearanceTab: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Caption("KOYU TEMALAR")
+                Caption(L("DARK THEMES", "KOYU TEMALAR"))
                 themeGrid(ThemePreset.darkThemes)
-                Caption("AÇIK TEMALAR")
+                Caption(L("LIGHT THEMES", "AÇIK TEMALAR"))
                 themeGrid(ThemePreset.lightThemes)
 
                 Card {
                     HStack {
-                        Caption("PANEL GENİŞLİĞİ")
+                        Caption(L("PANEL WIDTH", "PANEL GENİŞLİĞİ"))
                         Spacer()
                         Text("\(Int(settings.panelWidth)) PX").font(Style.mono(10, .semibold)).foregroundColor(accent)
                     }
@@ -301,7 +317,7 @@ private struct AppearanceTab: View {
                 }
 
                 Card {
-                    Caption("YAZI BOYUTU")
+                    Caption(L("FONT SIZE", "YAZI BOYUTU"))
                     HStack(spacing: 8) {
                         ForEach([11.0, 13.0, 15.0], id: \.self) { size in
                             Chip(title: "\(Int(size)) PT", selected: settings.fontSize == size, accent: accent) {
@@ -312,9 +328,9 @@ private struct AppearanceTab: View {
                 }
 
                 Card {
-                    ToggleRow(title: "Kaynak metni göster", isOn: $settings.showSource, accent: accent)
-                    ToggleRow(title: "Dil etiketini göster", isOn: $settings.showLanguageLabel, accent: accent)
-                    ToggleRow(title: "⌘ rozetini göster", isOn: $settings.showCommandBadge, accent: accent)
+                    ToggleRow(title: L("Show source text", "Kaynak metni göster"), isOn: $settings.showSource, accent: accent)
+                    ToggleRow(title: L("Show language label", "Dil etiketini göster"), isOn: $settings.showLanguageLabel, accent: accent)
+                    ToggleRow(title: L("Show ⌘ badge", "⌘ rozetini göster"), isOn: $settings.showCommandBadge, accent: accent)
                 }
             }
         }
@@ -358,7 +374,7 @@ private struct ShortcutRecorder: View {
     private var recording: Bool { ui.recording }
 
     var body: some View {
-        Chip(title: recording ? "TUŞLARA BASIN…" : shortcut.display, selected: recording, accent: accent) {
+        Chip(title: recording ? L("PRESS KEYS…", "TUŞLARA BASIN…") : shortcut.display, selected: recording, accent: accent) {
             recording ? stop() : start()
         }
         .onDisappear(perform: stop)
@@ -391,13 +407,13 @@ private struct BehaviorTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Card {
-                Caption("TETİKLEYİCİLER · BİRLİKTE ÇALIŞIR")
-                ToggleRow(title: "⌘ + sürükle", note: "⌘ basılıyken fareyle metin seçin.",
+                Caption(L("TRIGGERS · WORK TOGETHER", "TETİKLEYİCİLER · BİRLİKTE ÇALIŞIR"))
+                ToggleRow(title: L("⌘ + drag", "⌘ + sürükle"), note: L("Hold ⌘ and select text with the mouse.", "⌘ basılıyken fareyle metin seçin."),
                           isOn: $settings.dragTrigger, accent: accent)
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("SEÇ + ⌘ TUŞU").font(Style.mono(11, .medium)).kerning(0.8)
-                        Text("Metni seçin, ⌘'ye tek başına basıp bırakın.").font(Style.mono(10)).foregroundColor(Style.dim)
+                        Text(L("SELECT + ⌘ KEY", "SEÇ + ⌘ TUŞU")).font(Style.mono(11, .medium)).kerning(0.8)
+                        Text(L("Select text, then tap ⌘ on its own.", "Metni seçin, ⌘'ye tek başına basıp bırakın.")).font(Style.mono(10)).foregroundColor(Style.dim)
                     }
                     Spacer()
                     ForEach(CommandTap.allCases) { tap in
@@ -407,23 +423,23 @@ private struct BehaviorTab: View {
                     }
                 }
                 HStack {
-                    ToggleRow(title: "Seç + kısayol", note: "Metni seçin, kısayola basın. Değiştirmek için tıklayın.",
+                    ToggleRow(title: L("Select + shortcut", "Seç + kısayol"), note: L("Select text, press the shortcut. Click it to change.", "Metni seçin, kısayola basın. Değiştirmek için tıklayın."),
                               isOn: $settings.shortcutTrigger, accent: accent)
                     ShortcutRecorder(shortcut: $settings.shortcut, ui: ui, accent: accent)
                 }
             }
 
             Card {
-                ToggleRow(title: "Kelime kelime çeviri",
-                          note: "Birden fazla kelimede her kelimeyi anlamlarıyla listeler (ilk 40); tek kelimede sözlük anlamları.",
+                ToggleRow(title: L("Word by word", "Kelime kelime çeviri"),
+                          note: L("Lists every word with its meanings (first 40); dictionary for single words.", "Birden fazla kelimede her kelimeyi anlamlarıyla listeler (ilk 40); tek kelimede sözlük anlamları."),
                           isOn: $settings.wordByWord, accent: accent)
-                ToggleRow(title: "Çeviriyi otomatik panoya kopyala", isOn: $settings.autoCopy, accent: accent)
-                ToggleRow(title: "Esc ile kapat", isOn: $settings.escToClose, accent: accent)
-                ToggleRow(title: "Açılışta başlat", note: settings.launchAtLoginError,
+                ToggleRow(title: L("Copy translation to clipboard", "Çeviriyi otomatik panoya kopyala"), isOn: $settings.autoCopy, accent: accent)
+                ToggleRow(title: L("Close with Esc", "Esc ile kapat"), isOn: $settings.escToClose, accent: accent)
+                ToggleRow(title: L("Launch at login", "Açılışta başlat"), note: settings.launchAtLoginError,
                           isOn: $settings.launchAtLogin, accent: accent)
             }
 
-            Text("Not: seçili metin çeviri için Google Translate servisine gönderilir.")
+            Text(L("Note: selected text is sent to Google Translate for translation.", "Not: seçili metin çeviri için Google Translate servisine gönderilir."))
                 .font(Style.mono(10)).foregroundColor(Style.dim)
             Spacer()
         }
@@ -450,29 +466,29 @@ private struct AboutTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Card {
-                Text("HIZLI ÇEVİRİ").font(Style.mono(16, .bold)).kerning(2)
-                Text("SÜRÜM \(version)").font(Style.mono(10)).kerning(1).foregroundColor(Style.dim)
+                Text("GLINT").font(Style.mono(16, .bold)).kerning(2)
+                Text(L("VERSION ", "SÜRÜM ") + version).font(Style.mono(10)).kerning(1).foregroundColor(Style.dim)
             }
 
             Card {
                 HStack {
-                    Caption("ERİŞİLEBİLİRLİK İZNİ")
+                    Caption(L("ACCESSIBILITY PERMISSION", "ERİŞİLEBİLİRLİK İZNİ"))
                     Spacer()
-                    Text(trusted ? "● VERİLDİ" : "● YOK").font(Style.mono(10, .semibold))
+                    Text(trusted ? L("● GRANTED", "● VERİLDİ") : L("● MISSING", "● YOK")).font(Style.mono(10, .semibold))
                         .foregroundColor(trusted ? accent : Color(nsColor: ThemePreset.error))
                 }
-                Text("Seçili metni okumak için gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik.")
+                Text(L("Needed to read selected text: System Settings → Privacy & Security → Accessibility.", "Seçili metni okumak için gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik."))
                     .font(Style.mono(10)).foregroundColor(Style.dim)
-                Chip(title: "SİSTEM AYARLARINI AÇ", selected: false, accent: accent) {
+                Chip(title: L("OPEN SYSTEM SETTINGS", "SİSTEM AYARLARINI AÇ"), selected: false, accent: accent) {
                     actions.requestAccess()
                 }
             }
 
             Card {
-                Caption("SEÇİMİ TEST ET")
-                Text("Butona bastıktan sonra 3 saniye içinde başka bir uygulamada metin seçin.")
+                Caption(L("TEST SELECTION", "SEÇİMİ TEST ET"))
+                Text(L("After pressing the button, select text in another app within 3 seconds.", "Butona bastıktan sonra 3 saniye içinde başka bir uygulamada metin seçin."))
                     .font(Style.mono(10)).foregroundColor(Style.dim)
-                Chip(title: testing ? "BEKLENİYOR…" : "TESTİ BAŞLAT", selected: testing, accent: accent) {
+                Chip(title: testing ? L("WAITING…", "BEKLENİYOR…") : L("START TEST", "TESTİ BAŞLAT"), selected: testing, accent: accent) {
                     guard !testing else { return }
                     runTest()
                 }
@@ -497,9 +513,9 @@ private struct AboutTab: View {
             let text = await actions.testSelection()
             ui.testing = false
             if let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                ui.testStatus = "✓ OKUNDU: \"\(text.prefix(80))\""
+                ui.testStatus = L("✓ READ: ", "✓ OKUNDU: ") + "\"\(text.prefix(80))\""
             } else {
-                ui.testStatus = actions.isTrusted() ? "✕ Seçili metin bulunamadı." : "✕ Erişilebilirlik izni yok."
+                ui.testStatus = actions.isTrusted() ? L("✕ No selected text found.", "✕ Seçili metin bulunamadı.") : L("✕ No accessibility permission.", "✕ Erişilebilirlik izni yok.")
             }
         }
     }

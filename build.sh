@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="Hızlı Çeviri"
-EXEC_NAME="HizliCeviri"
+APP_NAME="Glint"
+EXEC_NAME="Glint"
 BUILD_DIR="build"
 APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
 CONTENTS="$APP_BUNDLE/Contents"
@@ -11,7 +11,7 @@ CONTENTS="$APP_BUNDLE/Contents"
 rm -rf "$APP_BUNDLE"
 mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
 
-echo "▸ Derleniyor…"
+echo "▸ Building…"
 swiftc -O -swift-version 5 \
   -target arm64-apple-macos13.0 \
   -o "$BUILD_DIR/$EXEC_NAME" \
@@ -22,7 +22,7 @@ cp Resources/languages.json "$CONTENTS/Resources/"
 
 ICNS="$BUILD_DIR/AppIcon.icns"
 if [[ ! -f "$ICNS" || tools/make_icon.swift -nt "$ICNS" ]]; then
-  echo "▸ Simge üretiliyor…"
+  echo "▸ Generating icon…"
   ICONSET="$BUILD_DIR/AppIcon.iconset"
   rm -rf "$ICONSET" && mkdir -p "$ICONSET"
   swift tools/make_icon.swift "$BUILD_DIR/AppIcon-1024.png" >/dev/null
@@ -38,10 +38,10 @@ cp "$ICNS" "$CONTENTS/Resources/AppIcon.icns"
 cp "$BUILD_DIR/$EXEC_NAME" "$CONTENTS/MacOS/$EXEC_NAME"
 chmod +x "$CONTENTS/MacOS/$EXEC_NAME"
 
-echo "▸ İmzalanıyor (ad-hoc)…"
+echo "▸ Signing (ad-hoc)…"
 codesign --force --sign - "$APP_BUNDLE" >/dev/null 2>&1
 
-echo "▸ Hazır: $APP_BUNDLE"
+echo "▸ Ready: $APP_BUNDLE"
 if [[ "${1:-}" != "--no-open" ]]; then
   open "$APP_BUNDLE"
 fi

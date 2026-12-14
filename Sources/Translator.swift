@@ -31,15 +31,15 @@ enum TranslationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badURL:
-            return "Çeviri adresi oluşturulamadı."
+            return L("Could not build the request URL.", "Çeviri adresi oluşturulamadı.")
         case .http(let code):
-            return "Çeviri servisi yanıt vermedi (HTTP \(code))."
+            return L("Translation service did not respond (HTTP \(code)).", "Çeviri servisi yanıt vermedi (HTTP \(code)).")
         case .invalidResponse:
-            return "Çeviri yanıtı okunamadı."
+            return L("Could not read the translation response.", "Çeviri yanıtı okunamadı.")
         case .emptyResult:
-            return "Çeviri sonucu boş geldi."
+            return L("The translation came back empty.", "Çeviri sonucu boş geldi.")
         case .network(let message):
-            return "Bağlantı hatası: \(message)"
+            return L("No connection: \(message)", "Bağlantı hatası: \(message)")
         }
     }
 }
@@ -147,7 +147,7 @@ final class Translator {
                 URLQueryItem(name: "tl", value: target),
                 URLQueryItem(name: "dt", value: "t"),
                 URLQueryItem(name: "dt", value: dictionary ? "bd" : "t"),
-                URLQueryItem(name: "hl", value: "tr"),
+                URLQueryItem(name: "hl", value: AppLanguage.current.rawValue),
                 URLQueryItem(name: "ie", value: "UTF-8"),
                 URLQueryItem(name: "oe", value: "UTF-8")
             ]
@@ -164,7 +164,7 @@ final class Translator {
                 URLQueryItem(name: "tl", value: target),
                 URLQueryItem(name: "dt", value: "t"),
                 URLQueryItem(name: "dt", value: dictionary ? "bd" : "t"),
-                URLQueryItem(name: "hl", value: "tr"),
+                URLQueryItem(name: "hl", value: AppLanguage.current.rawValue),
                 URLQueryItem(name: "ie", value: "UTF-8"),
                 URLQueryItem(name: "oe", value: "UTF-8"),
                 URLQueryItem(name: "q", value: text)
